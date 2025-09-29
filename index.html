@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dominando la Entrevista de Becas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #796bea;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            padding: 60px;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        h1 {
+            font-size: 3.5em;
+            margin-bottom: 30px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            font-size: 2.5em;
+            margin-bottom: 25px;
+            color: #ffd452;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        h3 {
+            font-size: 1.8em;
+            margin: 25px 0 15px 0;
+            color: #ffd452;
+        }
+
+        p, li {
+            font-size: 1.3em;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            color: #ffd452;
+            font-weight: bold;
+        }
+
+        .check {
+            color: #ffd452;
+            margin-right: 10px;
+        }
+
+        .cross {
+            color: #ff6b6b;
+            margin-right: 10px;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            margin-bottom: 12px;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #ffd452;
+            font-weight: bold;
+        }
+
+        .example-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #ffd452;
+        }
+
+        .bad-example {
+            border-left-color: #ff6b6b;
+        }
+
+        .good-example {
+            border-left-color: #4caf50;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        button {
+            background: #ffd452;
+            color: #796bea;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 1.1em;
+            color: #ffd452;
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            color: #ffd452;
+            margin-bottom: 20px;
+        }
+
+        .content-section {
+            max-width: 1200px;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 20px 0;
+        }
+
+        .piece-box {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #ffd452;
+        }
+
+        .car-method {
+            background: rgba(255, 212, 82, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 3px solid #ffd452;
+        }
+
+        .checklist-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #ffd452;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <div class="slide-counter">
+            <span id="currentSlide">1</span> / <span id="totalSlides">20</span>
+        </div>
+
+        <!-- Slide 1: Portada -->
+        <div class="slide active">
+            <h1>✨ Dominando la Entrevista de Becas</h1>
+            <p class="subtitle">La Entrevista: Tu Momento de Brillar en Persona</p>
+            <p style="font-size: 1.5em; margin-top: 40px;">Presentación de 30 minutos</p>
+        </div>
+
+        <!-- Slide 2: Introducción - ¿Dónde estás ahora? -->
+        <div class="slide">
+            <h2>¿Dónde Estás Ahora?</h2>
+            <p style="font-size: 1.5em; margin-bottom: 30px;">¡Felicidades! Si llegaste a la entrevista, ya superaste obstáculos importantes:</p>
+            <ul>
+                <li><span class="check">✅</span> Tu carta de motivación los convenció de tu pasión</li>
+                <li><span class="check">✅</span> Tus cartas de recomendación validaron tu credibilidad</li>
+                <li><span class="check">✅</span> Tu CV demostró que tienes el perfil</li>
+            </ul>
+            <p style="font-size: 1.6em; margin-top: 40px; color: #ffd452;">Ahora viene lo más importante: <strong>Confirmar que TODO lo que escribiste es real, auténtico y coherente.</strong></p>
+        </div>
+
+        <!-- Slide 3: ¿Qué buscan realmente? -->
+        <div class="slide">
+            <h2>¿Qué Buscan Realmente en la Entrevista?</h2>
+            <p style="margin-bottom: 30px;">Los evaluadores tienen tres objetivos claros:</p>
+            <div class="piece-box">
+                <h3>1. Verificar Autenticidad</h3>
+                <p>¿Eres realmente quien dices ser?</p>
+            </div>
+            <div class="piece-box">
+                <h3>2. Evaluar Coherencia</h3>
+                <p>¿Tu historia tiene sentido de principio a fin?</p>
+            </div>
+            <div class="piece-box">
+                <h3>3. Medir Potencial de Impacto</h3>
+                <p>¿Eres el agente de cambio que prometes ser?</p>
+            </div>
+        </div>
+
+        <!-- Slide 4: El Comité ya te conoce -->
+        <div class="slide">
+            <h2>El Comité Ya Te Conoce "En Papel"</h2>
+            <p style="margin-bottom: 30px;">Imagina que los evaluadores tienen tres piezas de un rompecabezas:</p>
+            <div class="piece-box">
+                <h3>PIEZA 1 - Carta de Motivación: Tu corazón</h3>
+                <p>"Quiero esta beca porque en mi comunidad rural no hay acceso a educación en tecnología..."</p>
+            </div>
+            <div class="piece-box">
+                <h3>PIEZA 2 - Cartas de Recomendación: Tu validación externa</h3>
+                <p>"María lideró un proyecto de alfabetización digital con 50 adultos mayores..."</p>
+            </div>
+            <div class="piece-box">
+                <h3>PIEZA 3 - CV: Tus acciones concretas</h3>
+                <p>2022-2024: Coordinadora, Proyecto TechAbuela, ONG ComunitariaTech</p>
+            </div>
+        </div>
+
+        <!-- Slide 5: La entrevista es el pegamento -->
+        <div class="slide">
+            <h2>La Entrevista es el "Pegamento"</h2>
+            <p style="font-size: 2em; color: #ffd452; text-align: center; margin: 60px 0;">Tu misión: Hacer que estas tres piezas encajen perfectamente cuando hablas.</p>
+            <p style="font-size: 1.4em; text-align: center;">Cada pregunta es una oportunidad de mostrar que tu historia es coherente, auténtica y poderosa.</p>
+        </div>
+
+        <!-- Slide 6: Categoría 1 - Validando tu Motivación -->
+        <div class="slide">
+            <h2>Categoría 1: Validando tu Motivación</h2>
+            <h3 style="color: white;">Pregunta típica: "¿Por qué quieres estudiar este programa específicamente?"</h3>
+            <p style="margin: 20px 0;"><strong>Qué están evaluando:</strong></p>
+            <ul>
+                <li>¿Investigaste realmente el programa?</li>
+                <li>¿Tu motivación es genuina o genérica?</li>
+                <li>¿Coincide con lo que escribiste en tu carta?</li>
+            </ul>
+        </div>
+
+        <!-- Slide 7: Ejemplo Malo vs Bueno - Motivación -->
+        <div class="slide">
+            <h2>Ejemplos: Motivación</h2>
+            <div class="example-box bad-example">
+                <h3><span class="cross">❌</span> EJEMPLO MALO (incoherente)</h3>
+                <p><strong>Carta:</strong> "Quiero especializarme en inteligencia artificial para salud rural"</p>
+                <p><strong>Entrevista:</strong> "Me interesa este programa porque es prestigioso y tiene buena ubicación"</p>
+                <p style="color: #ff6b6b; margin-top: 15px;">No mencionaste nada de IA ni salud. Red flag.</p>
+            </div>
+            <div class="example-box good-example">
+                <h3><span class="check">✅</span> EJEMPLO BUENO (coherente)</h3>
+                <p><strong>Carta:</strong> "Quiero especializarme en IA para diagnóstico médico en zonas remotas"</p>
+                <p><strong>Entrevista:</strong> "Elegí este programa porque el Dr. Smith lidera el laboratorio de ML en Healthcare, y su paper de 2024 sobre diagnóstico remoto por imágenes es exactamente la línea que quiero desarrollar. Además, el curso 'AI Ethics in Rural Settings' se alinea con mi proyecto de telemedicina"</p>
+                <p style="color: #4caf50; margin-top: 15px;">Específico, investigado, coherente</p>
+            </div>
+        </div>
+
+        <!-- Slide 8: Experiencia más significativa -->
+        <div class="slide">
+            <h2>Pregunta: "Cuéntame tu experiencia más significativa"</h2>
+            <p style="margin: 20px 0;"><strong>Qué están evaluando:</strong></p>
+            <ul>
+                <li>¿Puedes narrar con detalles algo que pusiste en tu CV?</li>
+                <li>¿Hay emoción genuina o suena memorizado?</li>
+                <li>¿Tu recomendador mencionó esto mismo?</li>
+            </ul>
+        </div>
+
+        <!-- Slide 9: Ejemplo Malo vs Bueno - Experiencia -->
+        <div class="slide">
+            <h2>Ejemplos: Experiencia Significativa</h2>
+            <div class="example-box bad-example">
+                <h3><span class="cross">❌</span> EJEMPLO MALO (vago)</h3>
+                <p><strong>CV:</strong> "Lideré proyecto educativo, 2023"</p>
+                <p><strong>Entrevista:</strong> "Sí, hice un proyecto educativo con niños, fue bonito"</p>
+                <p style="color: #ff6b6b; margin-top: 15px;">Demasiado vago. Si fue tan importante, ¿dónde están los detalles?</p>
+            </div>
+            <div class="example-box good-example" style="font-size: 0.95em;">
+                <h3><span class="check">✅</span> EJEMPLO BUENO (con vida)</h3>
+                <p><strong>CV:</strong> "Fundadora, 'Matemáticas en la Plaza' - Programa de tutorías gratuitas, 2023-2024"</p>
+                <p><strong>Entrevista:</strong> "En 2023 noté que en mi barrio los niños reprobaban matemáticas porque sus padres trabajaban hasta tarde. Inicié 'Matemáticas en la Plaza' cada sábado en el parque. Empezamos con 8 niños, terminamos con 45. Lo más memorable fue cuando Juanito, que odiaba las fracciones, me enseñó a SU mamá lo que aprendió. Su profesora lo mencionó en mi carta de recomendación: mejoró de 12/20 a 17/20"</p>
+                <p style="color: #4caf50; margin-top: 15px;">Específico, emotivo, verificable</p>
+            </div>
+        </div>
+
+        <!-- Slide 10: Categoría 2 - Verificando Coherencia -->
+        <div class="slide">
+            <h2>Categoría 2: Verificando Coherencia</h2>
+            <h3 style="color: white;">Pregunta típica: "Tu recomendador mencionó que lideraste X proyecto. ¿Puedes explicar tu rol específico?"</h3>
+            <p style="margin: 20px 0;"><strong>Qué están evaluando:</strong></p>
+            <ul>
+                <li>¿Exageraste tu rol en el CV?</li>
+                <li>¿Tu versión coincide con lo que dijo tu recomendador?</li>
+            </ul>
+        </div>
+
+        <!-- Slide 11: Ejemplo Coherencia -->
+        <div class="slide">
+            <h2>Ejemplos: Coherencia de Roles</h2>
+            <div class="example-box bad-example">
+                <h3><span class="cross">❌</span> INCOHERENCIA GRAVE</h3>
+                <p><strong>CV:</strong> "Directora de Proyecto de Investigación en Cambio Climático"</p>
+                <p><strong>Recomendador:</strong> "Juan participó activamente en el equipo de investigación"</p>
+                <p><strong>Entrevista:</strong> "Sí, dirigí todo el proyecto..."</p>
+                <p style="color: #ff6b6b; margin-top: 15px;">Tu recomendador dijo que participaste, no que dirigiste.</p>
+            </div>
+            <div class="example-box good-example" style="font-size: 0.95em;">
+                <h3><span class="check">✅</span> COHERENCIA PERFECTA</h3>
+                <p><strong>CV:</strong> "Co-investigadora, Proyecto Climate Action 2023"</p>
+                <p><strong>Recomendador:</strong> "Ana fue co-investigadora responsable de la fase de recolección de datos"</p>
+                <p><strong>Entrevista:</strong> "Mi rol específico fue diseñar e implementar la metodología de recolección de datos en 10 comunidades. Coordiné con 3 asistentes y procesamos 200 encuestas. Mi supervisor puede confirmar que presentamos juntos los resultados"</p>
+                <p style="color: #4caf50; margin-top: 15px;">Rol claro, medible, verificable</p>
+            </div>
+        </div>
+
+        <!-- Slide 12: Impacto Social -->
+        <div class="slide">
+            <h2>Pregunta: "¿Qué significa impacto social para ti?"</h2>
+            <p style="margin: 20px 0;"><strong>Qué están evaluando:</strong></p>
+            <ul>
+                <li>¿Usaste frases bonitas vacías o tienes un plan real?</li>
+                <li>¿Tu CV respalda que ya estás generando impacto?</li>
+            </ul>
+        </div>
+
+        <!-- Slide 13: Ejemplo Impacto -->
+        <div class="slide">
+            <h2>Ejemplos: Impacto Social</h2>
+            <div class="example-box bad-example">
+                <h3><span class="cross">❌</span> EJEMPLO MALO (genérico)</h3>
+                <p><strong>Carta:</strong> "Quiero cambiar el mundo y ayudar a mi comunidad"</p>
+                <p><strong>Entrevista:</strong> "Quiero regresar y ayudar a la gente pobre"</p>
+                <p style="color: #ff6b6b; margin-top: 15px;">Muy vago. ¿Cómo? ¿A quiénes? ¿Con qué?</p>
+            </div>
+            <div class="example-box good-example" style="font-size: 0.9em;">
+                <h3><span class="check">✅</span> EJEMPLO BUENO (específico)</h3>
+                <p><strong>Carta:</strong> "Quiero implementar un modelo de negocio social en agricultura sostenible"</p>
+                <p><strong>CV:</strong> "2023: Piloto de huertos urbanos orgánicos con 15 familias"</p>
+                <p><strong>Entrevista:</strong> "El 70% de familias en mi distrito gastan 40% de su ingreso en alimentos. En 2023 hice un piloto con 15 familias: huertos de 2m² con hortalizas. En 6 meses redujeron su gasto alimentario 25%. Con esta maestría quiero escalar el modelo a 500 familias y crear una cooperativa. Mi profesor, quien escribió mi recomendación, está asesorando el plan de expansión"</p>
+                <p style="color: #4caf50; margin-top: 15px;">Números, plan claro, coherencia total</p>
+            </div>
+        </div>
+
+        <!-- Slide 14: Categoría 3 - Propuesta de Valor -->
+        <div class="slide">
+            <h2>Categoría 3: Tu Propuesta de Valor</h2>
+            <h3 style="color: white;">Pregunta típica: "¿Qué harás después de graduarte?"</h3>
+            <p style="margin: 20px 0;"><strong>Qué están evaluando:</strong></p>
+            <ul>
+                <li>¿La beca es una inversión que dará frutos?</li>
+                <li>¿Hay coherencia entre tu pasado, tu formación y tu futuro?</li>
+            </ul>
+        </div>
+
+        <!-- Slide 15: Ejemplo Futuro -->
+        <div class="slide">
+            <h2>Ejemplos: Plan Futuro</h2>
+            <div class="example-box bad-example">
+                <h3><span class="cross">❌</span> INCOHERENTE</h3>
+                <p><strong>CV:</strong> Experiencia en educación rural</p>
+                <p><strong>Programa:</strong> Maestría en Finanzas Internacionales</p>
+                <p><strong>Entrevista:</strong> "No sé, tal vez trabajar en un banco o ver opciones"</p>
+                <p style="color: #ff6b6b; margin-top: 15px;">¿Dónde está la conexión? ¿Eres turista académico?</p>
+            </div>
+            <div class="example-box good-example" style="font-size: 0.85em;">
+                <h3><span class="check">✅</span> NARRATIVA PERFECTA</h3>
+                <p><strong>CV:</strong> 5 años como maestra en zona rural, proyecto de microcréditos educativos</p>
+                <p><strong>Programa:</strong> Maestría en Economía del Desarrollo</p>
+                <p><strong>Entrevista:</strong> "He visto cómo familias rurales no pueden pagar educación superior por falta de productos financieros diseñados para ellos. Mi plan a 5 años: Años 1-2: trabajar en el Ministerio diseñando políticas de crédito educativo; Años 3-5: crear una fintech social con microcréditos educativos. Ya tengo conversaciones con el Viceministro (mi recomendador)"</p>
+                <p style="color: #4caf50; margin-top: 15px;">Pasado → Presente → Futuro = Coherencia total</p>
+            </div>
+        </div>
+
+        <!-- Slide 16: Preguntas Difíciles -->
+        <div class="slide">
+            <h2>Categoría 4: Preguntas Difíciles</h2>
+            <h3 style="color: white;">Pregunta: "Veo un año de brecha en tu CV. ¿Qué hiciste?"</h3>
+            <div class="example-box bad-example">
+                <h3><span class="cross">❌</span> EVASIVO</h3>
+                <p>"Eh... estuve buscando oportunidades"</p>
+            </div>
+            <div class="example-box good-example">
+                <h3><span class="check">✅</span> HONESTO Y TRANSFORMADO EN FORTALEZA</h3>
+                <p>"En 2022 mi madre enfermó y asumí el cuidado familiar durante un año. Fue duro, pero aprendí gestión de tiempo, responsabilidad y resiliencia. También tomé dos cursos online para no desconectarme. Esa experiencia reforzó mi motivación: quiero especializarme en políticas de salud pública porque viví la fragilidad del sistema"</p>
+                <p style="color: #4caf50; margin-top: 15px;">Honesto, maduro, convierte debilidad en motivación</p>
+            </div>
+        </div>
+
+        <!-- Slide 17: Por qué tú -->
+        <div class="slide">
+            <h2>Pregunta: "¿Por qué deberíamos elegirte?"</h2>
+            <div class="example-box bad-example">
+                <h3><span class="cross">❌</span> GENÉRICO</h3>
+                <p>"Soy trabajadora, responsable y apasionada"</p>
+                <p style="color: #ff6b6b; margin-top: 15px;">Todos dicen lo mismo</p>
+            </div>
+            <div class="example-box good-example" style="font-size: 0.9em;">
+                <h3><span class="check">✅</span> ÚNICO Y VERIFICABLE</h3>
+                <p>"Soy la única candidata de mi región con experiencia combinada en ingeniería Y trabajo comunitario. En mi CV pueden ver que diseñé 3 sistemas de agua potable de bajo costo que hoy sirven a 800 personas. Mi recomendador, el alcalde, confirma el impacto. Esta beca me permitirá combinar esa experiencia práctica con conocimiento avanzado para escalar soluciones a 50 comunidades. No solo quiero aprender, quiero multiplicar lo que ya sé hacer"</p>
+                <p style="color: #4caf50; margin-top: 15px;">Diferenciado, medible, alineado con documentos</p>
+            </div>
+        </div>
+
+        <!-- Slide 18: Método CAR -->
+        <div class="slide">
+            <h2>Método CAR: Tu Estructura Ganadora</h2>
+            <p style="margin-bottom: 30px;">Para cualquier pregunta conductual, usa esta estructura:</p>
+            <div class="car-method">
+                <h3>C - Contexto</h3>
+                <p>Situación específica</p>
+            </div>
+            <div class="car-method">
+                <h3>A - Acción</h3>
+                <p>Qué hiciste TÚ concretamente</p>
+            </div>
+            <div class="car-method">
+                <h3>R - Resultado</h3>
+                <p>Qué se logró (con números si es posible)</p>
+            </div>
+        </div>
+
+        <!-- Slide 19: Ejemplo CAR -->
+        <div class="slide">
+            <h2>Método CAR en Acción</h2>
+            <h3 style="color: white;">Pregunta: "Dame un ejemplo de liderazgo"</h3>
+            <div class="example-box good-example">
+                <p><strong style="color: #ffd452;">C - Contexto:</strong> "En 2023, mi universidad canceló el torneo deportivo anual por falta de presupuesto, afectando a 300 estudiantes"</p>
+                <p><strong style="color: #ffd452;">A - Acción:</strong> "Creé un comité de 8 personas, diseñamos una campaña de crowdfunding y conseguimos sponsors locales. Yo lideré las negociaciones con 5 empresas"</p>
+                <p><strong style="color: #ffd452;">R - Resultado:</strong> "Recaudamos $3,000 en 6 semanas y realizamos el torneo. Esto está documentado en mi CV y mi recomendador (el Decano) menciona esta iniciativa"</p>
+                <p style="color: #4caf50; margin-top: 20px;">✅ Concreto, verificable, con cierre que conecta documentos</p>
+            </div>
+        </div>
+
+        <!-- Slide 20: Errores Fatales -->
+        <div class="slide">
+            <h2>❌ Errores Fatales que Debes Evitar</h2>
+            <div class="example-box bad-example">
+                <p><strong>Error 1:</strong> Contradecir tus documentos → Credibilidad destruida</p>
+            </div>
+            <div class="example-box bad-example">
+                <p><strong>Error 2:</strong> No conocer tu propio CV → Parece que alguien más lo escribió</p>
+            </div>
+            <div class="example-box bad-example">
+                <p><strong>Error 3:</strong> Respuestas genéricas → Podrías estar pidiendo cualquier beca</p>
+            </div>
+            <div class="example-box bad-example">
+                <p><strong>Error 4:</strong> No hacer preguntas al final → Muestra poco interés genuino</p>
+            </div>
+        </div>
+
+        <!-- Slide 21: Checklist -->
+        <div class="slide">
+            <h2>✅ Tu Checklist Pre-Entrevista</h2>
+            <div class="checklist-item">
+                <h3>1 semana antes:</h3>
+                <ul style="margin-top: 10px;">
+                    <li>Relee TUS PROPIOS documentos (carta, CV)</li>
+                    <li>Pide copia de tus cartas de recomendación si es posible</li>
+                    <li>Identifica 3-5 "historias ancla" que conecten los tres documentos</li>
+                </ul>
+            </div>
+            <div class="checklist-item">
+                <h3>3 días antes:</h3>
+                <ul style="margin-top: 10px;">
+                    <li>Investiga al entrevistador (LinkedIn, publicaciones)</li>
+                    <li>Prepara 3 preguntas inteligentes sobre el programa</li>
+                    <li>Practica con alguien usando el método CAR</li>
+                </ul>
+            </div>
+            <div class="checklist-item">
+                <h3>El día:</h3>
+                <ul style="margin-top: 10px;">
+                    <li>Llega 10 minutos antes (virtual: prueba conexión 30 min antes)</li>
+                    <li>Ten tu CV a la vista para referencia rápida</li>
+                    <li>Respira: si llegaste aquí, es porque YA eres merecedor</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 22: Reflexión Final -->
+        <div class="slide">
+            <h2>Reflexión Final</h2>
+            <p style="font-size: 1.4em; margin-bottom: 30px;">La entrevista no es un interrogatorio, es una conversación con propósito.</p>
+            <div class="piece-box">
+                <h3>Ellos quieren confirmar que eres:</h3>
+                <ul style="margin-top: 15px;">
+                    <li><strong>Auténtico:</strong> lo que escribiste es real</li>
+                    <li><strong>Coherente:</strong> tu historia tiene sentido</li>
+                    <li><strong>Valioso:</strong> la inversión en ti dará frutos</li>
+                </ul>
+            </div>
+            <p style="font-size: 1.5em; color: #ffd452; margin-top: 40px; text-align: center;"><strong>Tu trabajo: Ser la versión VIVA de tus documentos.</strong></p>
+        </div>
+
+        <!-- Slide 23: Recordatorios Clave -->
+        <div class="slide">
+            <h2>Recuerda Siempre</h2>
+            <div class="piece-box" style="margin-bottom: 20px;">
+                <p style="font-size: 1.3em;">Cada pregunta es una oportunidad de mostrar coherencia</p>
+            </div>
+            <div class="piece-box" style="margin-bottom: 20px;">
+                <p style="font-size: 1.3em;">Cada respuesta debe poder rastrearse a tus documentos</p>
+            </div>
+            <div class="piece-box" style="margin-bottom: 20px;">
+                <p style="font-size: 1.3em;">Cada historia debe tener principio, desarrollo y final con resultado medible</p>
+            </div>
+            <p style="font-size: 1.6em; color: #ffd452; margin-top: 50px; text-align: center;"><strong>Tú ya tienes el perfil. Ahora sólo tienes que MOSTRARLO con autenticidad.</strong></p>
+        </div>
+
+        <!-- Slide 24: Cierre -->
+        <div class="slide">
+            <h1>✨ ¡Éxito en tu Entrevista!</h1>
+            <p style="font-size: 1.8em; margin: 40px 0; text-align: center;">Ya tienes todo lo que necesitas.</p>
+            <p style="font-size: 2em; color: #ffd452; text-align: center;"><strong>Ahora, a brillar.</strong></p>
+            <div style="margin-top: 60px;">
+                <h3>Recursos recomendados para practicar:</h3>
+                <ul style="margin-top: 20px; font-size: 1.2em;">
+                    <li>r/gradadmissions (experiencias reales)</li>
+                    <li>Mock interviews con mentores</li>
+                    <li>Grabar respuestas para autoevaluarte</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="navigation">
+        <button id="prevBtn" onclick="changeSlide(-1)">← Anterior</button>
+        <button id="nextBtn" onclick="changeSlide(1)">Siguiente →</button>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        document.getElementById('totalSlides').textContent = totalSlides;
+
+        function showSlide(n) {
+            if (n > totalSlides) {
+                currentSlide = totalSlides;
+            }
+            if (n < 1) {
+                currentSlide = 1;
+            }
+
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[currentSlide - 1].classList.add('active');
+
+            document.getElementById('currentSlide').textContent = currentSlide;
+
+            // Update button states
+            document.getElementById('prevBtn').disabled = currentSlide === 1;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+        }
+
+        function changeSlide(n) {
+            currentSlide += n;
+            showSlide(currentSlide);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowLeft') {
+                changeSlide(-1);
+            } else if (event.key === 'ArrowRight') {
+                changeSlide(1);
+            }
+        });
+
+        // Initialize
+        showSlide(currentSlide);
+    </script>
+</body>
+</html>
